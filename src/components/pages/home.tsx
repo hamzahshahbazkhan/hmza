@@ -37,7 +37,7 @@ export function HomePage({ active = true }: { active?: boolean }) {
       <h1 className={styles.h1}>
         <Link
           to="/projects"
-          style={{ color: "var(--purple)", textDecoration: "none" }}
+          style={{ color: "var(--orange)", textDecoration: "none" }}
         >
           Featured Projects
         </Link>
@@ -51,7 +51,7 @@ export function HomePage({ active = true }: { active?: boolean }) {
             </a>
           </h3>
           <p>{project.description}</p>
-          <p style={{ marginTop: "0.5rem" }}>
+          <p className={styles.techLine} style={{ marginTop: "0.5rem" }}>
             Tech:{" "}
             {project.tech.flatMap((t, i) =>
               i === 0
@@ -76,7 +76,7 @@ export function HomePage({ active = true }: { active?: boolean }) {
                 rel="noopener noreferrer"
                 style={{ marginRight: "1em" }}
               >
-                Live demo
+                Live
               </a>
             )}
             <a

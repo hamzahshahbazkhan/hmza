@@ -22,7 +22,7 @@ export function ProjectsPage({ active = true }: { active?: boolean }) {
             <a href={project.sourceCode}>{project.title}</a>
           </h3>
           <p>{project.description}</p>
-          <p>
+          <p className={styles.techLine}>
             Tech:{" "}
             {project.tech.flatMap((t, i) =>
               i === 0
@@ -47,7 +47,7 @@ export function ProjectsPage({ active = true }: { active?: boolean }) {
                 rel="noopener noreferrer"
                 style={{ marginRight: "1em" }}
               >
-                Live demo
+                Live
               </a>
             ) : (
               <div></div>

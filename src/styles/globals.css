@@ -9,15 +9,25 @@
 
 html,
 body {
-  background-color: #1d2021;
+  background-color: #0b0b09;
   margin: 0;
   padding: 0;
   width: 100%;
   height: 100%;
-  font-size: 18px;
-  font-family: "JetBrains Mono", "Courier New", monospace;
+  font-size: clamp(14px, 0.84vw, 20px);
+  font-family: "IBM Plex Mono", "JetBrains Mono", ui-monospace, Consolas, "Courier New", monospace;
   font-weight: normal;
   -webkit-text-size-adjust: 100%;
+}
+
+/* Hide the native right-side scrollbar; custom rail lives on the left */
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
 }
 
 h1,
@@ -40,10 +50,10 @@ h6 {
   color: var(--text) !important;
 }
 .hljs-comment {
-  color: var(--text-dim) !important;
+  color: var(--text-muted) !important;
 }
 .hljs-quote {
-  color: var(--text-dim) !important;
+  color: var(--text-muted) !important;
 }
 .hljs-variable {
   color: var(--text) !important;
@@ -58,19 +68,19 @@ h6 {
   color: var(--text) !important;
 }
 .hljs-selector-id {
-  color: var(--purple) !important;
+  color: var(--orange) !important;
 }
 .hljs-selector-class {
-  color: var(--purple) !important;
+  color: var(--orange) !important;
 }
 .hljs-regexp {
-  color: var(--cyan) !important;
+  color: var(--orange) !important;
 }
 .hljs-deletion {
-  color: var(--purple) !important;
+  color: var(--orange) !important;
 }
 .hljs-number {
-  color: var(--purple) !important;
+  color: var(--orange) !important;
 }
 .hljs-built_in {
   color: var(--orange) !important;
@@ -79,7 +89,7 @@ h6 {
   color: var(--orange) !important;
 }
 .hljs-literal {
-  color: var(--purple) !important;
+  color: var(--orange) !important;
 }
 .hljs-type {
   color: var(--orange) !important;
@@ -94,16 +104,16 @@ h6 {
   color: var(--orange) !important;
 }
 .hljs-attribute {
-  color: var(--cyan) !important;
+  color: var(--orange) !important;
 }
 .hljs-symbol {
-  color: var(--cyan) !important;
+  color: var(--orange) !important;
 }
 .hljs-bullet {
-  color: var(--cyan) !important;
+  color: var(--orange) !important;
 }
 .hljs-link {
-  color: var(--blue) !important;
+  color: var(--text) !important;
   text-decoration: underline !important;
 }
 .hljs-title {
@@ -113,13 +123,13 @@ h6 {
   color: var(--orange) !important;
 }
 .hljs-keyword {
-  color: var(--purple) !important;
+  color: var(--orange) !important;
 }
 .hljs-selector-tag {
-  color: var(--purple) !important;
+  color: var(--orange) !important;
 }
 .hljs-string {
-  color: var(--cyan) !important;
+  color: var(--orange) !important;
 }
 .hljs-subst {
   color: var(--text) !important;
@@ -132,13 +142,13 @@ h6 {
   color: var(--text) !important;
 }
 .hljs-function {
-  color: var(--blue) !important;
+  color: var(--text) !important;
 }
 .hljs-class {
   color: var(--orange) !important;
 }
 .hljs-addition {
-  color: var(--cyan) !important;
+  color: var(--orange) !important;
 }
 .hljs-meta-keyword {
   color: var(--orange) !important;

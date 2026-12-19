@@ -168,7 +168,7 @@ export function RandomPage({ active = true }: RandomPageProps) {
                     padding: "0.2rem 0.5rem",
                     borderRadius: "4px",
                     fontSize: "0.8rem",
-                    color: "var(--cyan)"
+                    color: "var(--orange)"
                   }}
                 >
                   {item.category}
@@ -179,7 +179,7 @@ export function RandomPage({ active = true }: RandomPageProps) {
                     padding: "0.2rem 0.5rem",
                     borderRadius: "4px",
                     fontSize: "0.8rem",
-                    color: "var(--cyan)"
+                    color: "var(--orange)"
                   }}
                 >
                   {item.type}

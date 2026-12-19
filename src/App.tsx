@@ -8,6 +8,7 @@ import {
 } from "react-router-dom";
 import { PromptLine } from "./components/prompt-line";
 import { Nav } from "./components/nav";
+import { LeftScrollbar } from "./components/left-scrollbar";
 import { HomePage } from "./components/pages/home";
 import { AboutPage } from "./components/pages/about";
 import { ProjectsPage } from "./components/pages/projects";
@@ -95,6 +96,14 @@ function AppContent() {
 
   return (
     <main className={styles.terminal} aria-label="khanhamza">
+      <img
+        src="/images/halftone-eye.png"
+        alt=""
+        aria-hidden="true"
+        className={styles.eye}
+      />
+      <LeftScrollbar />
+      <div className={styles.grain} aria-hidden="true" />
       <div className={`${styles.container} ${loaded ? styles.loaded : ""}`}>
         {active === "home" && (
           <>
