@@ -8,6 +8,11 @@
       "dest": "/assets/$1"
     },
     {
+      "src": "/images/(.*)",
+      "headers": { "Cache-Control": "public, max-age=31536000, immutable" },
+      "dest": "/images/$1"
+    },
+    {
       "src": "/(.*)",
       "dest": "/index.html"
     }
