@@ -31,7 +31,7 @@
   isolation: isolate;
 
   --scrollbar-w: 0px;
-  --gutter: 9vw;
+  --gutter: 12vw;
   --eye-w: min(43.36vw, 79vh);
   --overlap: calc(var(--eye-w) * 0.164);
   --stage-w: calc(100vw - var(--scrollbar-w) - 2 * var(--gutter));
