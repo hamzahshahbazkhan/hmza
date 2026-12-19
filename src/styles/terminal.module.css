@@ -19,18 +19,18 @@
   /* --bg: #282828; */
   /* --bg: #242424; */
 
-  --bg: #171715;
-  --text: #bfb8a9; /* primary text */
-  --text-dim: #aba496; /* secondary text */
-  --text-bright: #bfb8a9; /* highlights and titles */
-  --text-muted: #857f72; /* muted metadata */
-  --orange: #b2764e; /* single burnt-orange accent */
-  --code-bg: #22211e; /* inline code background */
-  --border: #33322d;
+  --bg: #21211e;
+  --text: #a8a192; /* primary text */
+  --text-dim: #969082; /* secondary text */
+  --text-bright: #a8a192; /* highlights and titles */
+  --text-muted: #777166; /* muted metadata */
+  --orange: #9e6a48; /* single burnt-orange accent */
+  --code-bg: #2a2925; /* inline code background */
+  --border: #3a3933;
   position: relative;
   isolation: isolate;
 
-  --scrollbar-w: 3px;
+  --scrollbar-w: 0px;
   --gutter: 5vw;
   --eye-w: min(43.36vw, 79vh);
   --overlap: calc(var(--eye-w) * 0.164);
@@ -75,6 +75,13 @@
   background: var(--bg);
   cursor: pointer;
   touch-action: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms linear;
+}
+.scrollRailVisible {
+  opacity: 1;
+  pointer-events: auto;
 }
 .scrollThumb {
   position: absolute;
@@ -95,7 +102,7 @@
 .eye {
   position: fixed;
   z-index: 1;
-  top: -3.2%;
+  top: -1.2%;
   right: var(--side-margin);
   width: 43.36vw;
   width: var(--eye-w);

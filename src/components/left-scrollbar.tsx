@@ -14,9 +14,11 @@ export function LeftScrollbar() {
     height: 0,
     visible: false,
   });
+  const [shown, setShown] = useState(false);
   const dragging = useRef(false);
   const dragOffset = useRef(0);
   const thumbHeight = useRef(0);
+  const hideTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     const update = () => {
@@ -31,6 +33,11 @@ export function LeftScrollbar() {
       const top = (window.scrollY / (scrollHeight - viewport)) * maxTop;
       thumbHeight.current = height;
       setState({ top, height, visible: true });
+      setShown(true);
+      window.clearTimeout(hideTimer.current);
+      if (!dragging.current) {
+        hideTimer.current = window.setTimeout(() => setShown(false), 800);
+      }
     };
 
     update();
@@ -41,6 +48,7 @@ export function LeftScrollbar() {
     return () => {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
+      window.clearTimeout(hideTimer.current);
       observer.disconnect();
     };
   }, []);
@@ -65,6 +73,8 @@ export function LeftScrollbar() {
       scrollToThumbTop(event.clientY - rect.top - dragOffset.current);
     }
     dragging.current = true;
+    setShown(true);
+    window.clearTimeout(hideTimer.current);
     event.currentTarget.setPointerCapture(event.pointerId);
   };
 
@@ -76,6 +86,8 @@ export function LeftScrollbar() {
 
   const endDrag = (event: PointerEvent<HTMLDivElement>) => {
     dragging.current = false;
+    window.clearTimeout(hideTimer.current);
+    hideTimer.current = window.setTimeout(() => setShown(false), 800);
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
@@ -85,7 +97,7 @@ export function LeftScrollbar() {
 
   return (
     <div
-      className={styles.scrollRail}
+      className={`${styles.scrollRail} ${shown ? styles.scrollRailVisible : ""}`}
       aria-hidden="true"
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
