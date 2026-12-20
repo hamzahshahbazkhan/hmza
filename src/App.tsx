@@ -1,21 +1,34 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import {
   BrowserRouter as Router,
   Routes,
   Route,
+  Link,
+  Navigate,
   useLocation,
   useParams,
 } from "react-router-dom";
 import { PromptLine } from "./components/prompt-line";
 import { Nav } from "./components/nav";
 import { LeftScrollbar } from "./components/left-scrollbar";
+import { EyeArt } from "./components/eye-art";
+import { PageGlitch } from "./components/page-glitch";
 import { HomePage } from "./components/pages/home";
 import { AboutPage } from "./components/pages/about";
 import { ProjectsPage } from "./components/pages/projects";
-import { BlogsPage } from "./components/pages/blogs";
-import { BlogPostPage } from "./components/pages/blog-post";
 import { ContactPage } from "./components/pages/contacts";
-import { RandomPage } from "./components/pages/random";
+
+const BlogsPage = lazy(() =>
+  import("./components/pages/blogs").then((m) => ({ default: m.BlogsPage })),
+);
+const BlogPostPage = lazy(() =>
+  import("./components/pages/blog-post").then((m) => ({
+    default: m.BlogPostPage,
+  })),
+);
+const RandomPage = lazy(() =>
+  import("./components/pages/random").then((m) => ({ default: m.RandomPage })),
+);
 
 import { getBlogBySlug } from "./utils/blogParser";
 import styles from "./styles/terminal.module.css";
@@ -96,24 +109,53 @@ function AppContent() {
 
   return (
     <main className={styles.terminal} aria-label="khanhamza">
-      <img
-        src="/images/halftone-eye.png"
-        alt=""
-        aria-hidden="true"
-        className={styles.eye}
-      />
+      <EyeArt />
+      <PageGlitch key={location.pathname} />
       <LeftScrollbar />
       <div className={styles.grain} aria-hidden="true" />
-      <div className={`${styles.container} ${loaded ? styles.loaded : ""}`}>
+      <div className={styles.grainRough} aria-hidden="true" />
+      <svg className={styles.svgDefs} aria-hidden="true" focusable="false">
+        <defs>
+          <filter
+            id="textRoughen"
+            x="-2%"
+            y="-2%"
+            width="104%"
+            height="104%"
+            colorInterpolationFilters="sRGB"
+          >
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.9"
+              numOctaves="2"
+              seed="4"
+              result="noise"
+            />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="noise"
+              scale="0.65"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+        </defs>
+      </svg>
+      <div
+        className={`${styles.container} ${loaded ? styles.loaded : ""}`}
+        data-page-content
+      >
         {active === "home" && (
           <>
             {/* prompt: whoami */}
             <PromptLine command="whoami" />
             <div className={styles.output}>
-              {typedName}
-              {isTyping ? (
-                <span className={styles.typeCursor} aria-hidden="true" />
-              ) : null}
+              <Link to="/" className={styles.outputLink}>
+                {typedName}
+                {isTyping ? (
+                  <span className={styles.typeCursor} aria-hidden="true" />
+                ) : null}
+              </Link>
             </div>
             {/* second prompt: ls */}
             <PromptLine command="ls" />
@@ -121,7 +163,8 @@ function AppContent() {
         )}
         <Nav active={active} />
 
-        <Routes>
+        <Suspense fallback={null}>
+          <Routes>
            <Route path="/" element={<HomePage />} />
            <Route
              path="/about"
@@ -144,7 +187,9 @@ function AppContent() {
               element={<RandomPage />}
             />
             <Route path="/blog/:slug" element={<BlogPostWrapper />} />
-         </Routes>
+           <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
       </div>
     </main>
   );

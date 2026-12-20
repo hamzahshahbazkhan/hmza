@@ -1,6 +1,7 @@
 "use client";
 
 import styles from "../../styles/terminal.module.css";
+import { DecodeAscii } from "../decode-ascii";
 
 export function AboutPage({ active = true }: { active?: boolean }) {
   return (
@@ -10,8 +11,9 @@ export function AboutPage({ active = true }: { active?: boolean }) {
       className={`${styles.page} ${active ? styles.active : ""}`}
     >
       <h1 className={styles.h1}>About Me</h1>
-      <pre className={styles.ascii}>
-        {String.raw`/$$
+      <DecodeAscii
+        className={styles.ascii}
+        text={String.raw`/$$
 | $$
 | $$$$$$$  /$$$$$$/$$$$  /$$$$$$$$  /$$$$$$
 | $$__  $$| $$_  $$_  $$|____ /$$/ |____  $$
@@ -21,7 +23,7 @@ export function AboutPage({ active = true }: { active?: boolean }) {
 |__/  |__/|__/ |__/ |__/|________/ \_______/
 
  `}
-      </pre>{" "}
+      />{" "}
       <p>
         {
           "Hey, I'm Hamzah. I write code that does things, preferably things I'd actually use. I am currently working as a Cyber Security Engineer and I have lately been dabbling with Rust "

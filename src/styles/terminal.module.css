@@ -58,11 +58,36 @@
   inset: 0;
   z-index: 10;
   pointer-events: none;
-  opacity: 0.3;
+  opacity: 0.26;
   background-image: url("/images/subtle-grain.png");
   background-repeat: repeat;
   background-size: 512px 512px;
   mix-blend-mode: screen;
+}
+
+.grainRough {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0.13;
+  background-image: url("/images/subtle-grain.png");
+  background-repeat: repeat;
+  background-size: 480px 480px;
+  mix-blend-mode: overlay;
+}
+
+.svgDefs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 901px) {
+  .container {
+    filter: url(#textRoughen);
+  }
 }
 
 /* Thin rectangular scrollbar on the left edge */
@@ -100,6 +125,109 @@
 }
 
 /* Right-side halftone eye artwork */
+@keyframes eyeBoot {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translateX(0);
+    filter: brightness(0.7) contrast(1.1);
+  }
+  14% {
+    opacity: 1;
+    clip-path: inset(0 0 72% 0);
+    transform: translateX(-3px);
+  }
+  28% {
+    clip-path: inset(0 0 48% 0);
+    transform: translateX(2px);
+  }
+  42% {
+    clip-path: inset(0 0 28% 0);
+    transform: translateX(-1px);
+  }
+  56% {
+    clip-path: inset(0 0 12% 0);
+    transform: translateX(1px);
+  }
+  72% {
+    clip-path: inset(0 0 3% 0);
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateX(0);
+    filter: none;
+  }
+}
+
+@keyframes eyeGlitchA {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+    clip-path: inset(24% 0 58% 22%);
+  }
+  18% {
+    opacity: 0.55;
+    transform: translateX(-6px);
+    clip-path: inset(27% 0 55% 20%);
+  }
+  40% {
+    opacity: 0.32;
+    transform: translateX(5px);
+    clip-path: inset(34% 0 48% 30%);
+  }
+  65% {
+    opacity: 0.45;
+    transform: translateX(-3px);
+    clip-path: inset(40% 0 42% 16%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+    clip-path: inset(40% 0 42% 16%);
+  }
+}
+
+@keyframes eyeGlitchB {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+    clip-path: inset(52% 0 28% 34%);
+  }
+  22% {
+    opacity: 0.42;
+    transform: translateX(5px);
+    clip-path: inset(50% 0 31% 32%);
+  }
+  48% {
+    opacity: 0.5;
+    transform: translateX(-5px);
+    clip-path: inset(45% 0 36% 22%);
+  }
+  72% {
+    opacity: 0.25;
+    transform: translateX(3px);
+    clip-path: inset(60% 0 22% 40%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+    clip-path: inset(60% 0 22% 40%);
+  }
+}
+
+@keyframes eyeDrift {
+  from {
+    transform: translateY(-3px);
+    opacity: 0.97;
+  }
+  to {
+    transform: translateY(3px);
+    opacity: 1;
+  }
+}
+
 .eye {
   position: fixed;
   z-index: 1;
@@ -107,10 +235,48 @@
   right: var(--side-margin);
   width: 43.36vw;
   width: var(--eye-w);
-  height: auto;
-  object-fit: contain;
   pointer-events: none;
   user-select: none;
+  animation: eyeDrift 26s ease-in-out infinite alternate;
+}
+.eyePicture {
+  display: block;
+  width: 100%;
+}
+.eyeImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  animation: eyeBoot 700ms steps(1, end) both;
+}
+.eyeJitter {
+  position: relative;
+}
+.eyeJitter::before,
+.eyeJitter::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/images/halftone-eye.webp");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  filter: sepia(1) saturate(4) hue-rotate(-18deg) brightness(1.05) contrast(1.1);
+}
+.eyeJitter::before {
+  clip-path: inset(24% 0 58% 22%);
+}
+.eyeJitter::after {
+  clip-path: inset(52% 0 28% 34%);
+}
+.eyeJitterActive::before {
+  animation: eyeGlitchA 700ms ease-out 1;
+}
+.eyeJitterActive::after {
+  animation: eyeGlitchB 780ms ease-out 1;
 }
 
 /* Container + load animation */
@@ -171,6 +337,107 @@
 .loaded .page > *:nth-child(11) { animation-delay: 700ms; }
 .loaded .page > *:nth-child(12) { animation-delay: 755ms; }
 .loaded .page > *:nth-child(n + 13) { animation-delay: 800ms; }
+
+/* Full-page orange glitch slices on page load / route change */
+@keyframes pageGlitchA {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+    clip-path: inset(0% 0 94% 0);
+  }
+  8% {
+    opacity: 0.32;
+    transform: translateX(-10px);
+    clip-path: inset(5% 0 89% 0);
+  }
+  18% {
+    opacity: 0.35;
+    transform: translateX(8px);
+    clip-path: inset(15% 0 79% 0);
+  }
+  28% {
+    opacity: 0.26;
+    transform: translateX(-7px);
+    clip-path: inset(25% 0 69% 0);
+  }
+  40% {
+    opacity: 0.32;
+    transform: translateX(9px);
+    clip-path: inset(38% 0 56% 0);
+  }
+  52% {
+    opacity: 0.26;
+    transform: translateX(-8px);
+    clip-path: inset(49% 0 45% 0);
+  }
+  64% {
+    opacity: 0.28;
+    transform: translateX(6px);
+    clip-path: inset(61% 0 33% 0);
+  }
+  76% {
+    opacity: 0.42;
+    transform: translateX(-6px);
+    clip-path: inset(73% 0 21% 0);
+  }
+  88% {
+    opacity: 0.28;
+    transform: translateX(4px);
+    clip-path: inset(84% 0 10% 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+    clip-path: inset(95% 0 0% 0);
+  }
+}
+
+.pageGlitchLayer {
+  position: fixed;
+  z-index: 11;
+  pointer-events: none;
+  overflow: hidden;
+  mix-blend-mode: screen;
+  clip-path: inset(0 0 100% 0);
+}
+.pageGlitchLayer * {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  color: var(--orange) !important;
+  background-color: transparent !important;
+  border-color: var(--orange) !important;
+  text-decoration-color: var(--orange) !important;
+}
+.pageGlitchLayer img {
+  filter: sepia(1) saturate(4) hue-rotate(-18deg) brightness(1.05) contrast(1.1);
+}
+.pageGlitchA {
+  animation: pageGlitchA 1600ms ease-in-out 1 both;
+}
+
+@keyframes linkGlitch {
+  0% {
+    opacity: 1;
+    text-shadow: 0 0 transparent;
+  }
+  25% {
+    opacity: 0.92;
+    text-shadow: 1px 0 rgba(189, 121, 80, 0.55);
+  }
+  50% {
+    opacity: 1;
+    text-shadow: -1px 0 rgba(189, 121, 80, 0.4);
+  }
+  75% {
+    opacity: 0.96;
+    text-shadow: 0 0 transparent;
+  }
+  100% {
+    opacity: 1;
+    text-shadow: 0 0 transparent;
+  }
+}
 
 .container > span:last-of-type {
   margin-top: auto;
@@ -252,6 +519,11 @@
   color: var(--orange);
   margin-bottom: 0.5rem;
 }
+.terminal .outputLink,
+.terminal .outputLink:hover {
+  color: var(--orange);
+  text-decoration: none;
+}
 
 /* Headings */
 .h1 {
@@ -303,6 +575,18 @@
 .ul li::before {
   content: "- ";
   color: var(--text-dim);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Accents */
@@ -364,6 +648,11 @@
 }
 .projectTitle a:hover {
   color: var(--orange);
+}
+
+.terminal a:hover,
+.terminal button:hover {
+  animation: linkGlitch 420ms steps(3, end) 1;
 }
 .date {
   color: var(--text-muted);
@@ -799,8 +1088,29 @@
     animation: none;
   }
   .typeCursor,
-  .cursor {
+  .cursor,
+  .terminal a:hover,
+  .terminal button:hover {
     animation: none;
+  }
+  .eye,
+  .eyeJitter,
+  .eyeJitterActive,
+  .eyeImg {
+    animation: none;
+    transition: none;
+    transform: none;
+    filter: none;
+    opacity: 1;
+    clip-path: none;
+  }
+  .eyeJitterActive::before,
+  .eyeJitterActive::after {
+    animation: none;
+    opacity: 0;
+  }
+  .pageGlitchLayer {
+    display: none;
   }
 }
 

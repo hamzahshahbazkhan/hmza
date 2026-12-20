@@ -20,7 +20,14 @@ export function HomePage({ active = true }: { active?: boolean }) {
       className={`${styles.page} ${active ? styles.active : ""}`}
     >
       {/* <PromptLine command="glow README.md" /> */}
-      <h1 className={styles.h1}>About</h1>
+      <h1 className={styles.h1}>
+        <Link
+          to="/about"
+          style={{ color: "var(--orange)", textDecoration: "none" }}
+        >
+          About
+        </Link>
+      </h1>
       <p>
         {
           "I'm Computer Science Engineer. I build fullstack applications and tools using "
@@ -126,7 +133,9 @@ export function HomePage({ active = true }: { active?: boolean }) {
         <PromptLine command={<Cursor />} />
       </div>
       <br />
-      <footer className={styles.comment}>{"// HMZA@2025"}</footer>
+      <footer className={styles.comment}>
+        {`// HMZA@${new Date().getFullYear()}`}
+      </footer>
       {/* bottom prompt with blinking cursor */}
     </div>
   );
