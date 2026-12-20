@@ -20,9 +20,9 @@
   /* --bg: #242424; */
 
   --bg: #262625;
-  --text: #b2ab9c; /* primary text */
+  --text: #c9c2b3; /* primary text */
   --text-dim: #9f998b; /* secondary text */
-  --text-bright: #b2ab9c; /* highlights and titles */
+  --text-bright: #c9c2b3; /* highlights and titles */
   --text-muted: #807a6e; /* muted metadata */
   --orange: #9e6a48; /* single burnt-orange accent */
   --code-bg: #2e2d2a; /* inline code background */
