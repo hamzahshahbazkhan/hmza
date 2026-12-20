@@ -35,9 +35,10 @@
   --eye-w: min(43.36vw, 79vh);
   --overlap: calc(var(--eye-w) * 0.164);
   --stage-w: calc(100vw - var(--scrollbar-w) - 2 * var(--gutter));
-  --text-w: min(896px, calc(var(--stage-w) - var(--eye-w) + var(--overlap)));
+  --text-base: min(896px, calc(var(--stage-w) - var(--eye-w) + var(--overlap)));
+  --text-w: calc(var(--text-base) + 5vw);
   --side-margin: calc(
-    (100vw - var(--scrollbar-w) - var(--eye-w) - var(--text-w) + var(--overlap)) / 2
+    (100vw - var(--scrollbar-w) - var(--eye-w) - var(--text-base) + var(--overlap)) / 2
   );
 
   background-color: var(--bg);
