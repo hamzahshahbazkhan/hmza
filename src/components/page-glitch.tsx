@@ -14,7 +14,10 @@ export function PageGlitch() {
     let layer: HTMLDivElement | null = null;
     let cleanupTimer = 0;
 
-    const startTimer = window.setTimeout(() => {
+    const runGlitch = () => {
+      layer?.remove();
+      window.clearTimeout(cleanupTimer);
+
       const rect = source.getBoundingClientRect();
       const el = document.createElement("div");
       el.className = `${styles.pageGlitchLayer} ${styles.pageGlitchA}`;
@@ -43,11 +46,20 @@ export function PageGlitch() {
 
       cleanupTimer = window.setTimeout(() => {
         el.remove();
-        layer = null;
+        if (layer === el) layer = null;
       }, 2000);
-    }, 1500);
+    };
+
+    const startTimer = window.setTimeout(runGlitch, 1500);
+
+    const onEyeHover = () => {
+      window.clearTimeout(startTimer);
+      runGlitch();
+    };
+    window.addEventListener("portfolio:eye-hover-glitch", onEyeHover);
 
     return () => {
+      window.removeEventListener("portfolio:eye-hover-glitch", onEyeHover);
       window.clearTimeout(startTimer);
       window.clearTimeout(cleanupTimer);
       layer?.remove();

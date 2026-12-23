@@ -35,6 +35,12 @@ export function EyeArt() {
     };
   }, []);
 
+  useEffect(() => {
+    if (active) {
+      window.dispatchEvent(new Event("portfolio:eye-hover-glitch"));
+    }
+  }, [active]);
+
   return (
     <div className={styles.eye} ref={wrapRef}>
       <div
